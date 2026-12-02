@@ -39,6 +39,10 @@ The standard is not invented here. It takes its parts from two public standards 
 | 12 | Structured data | JSON-LD `Article`, `NewsArticle` or `Report` | `headline`, `description`, `datePublished`, `dateModified`, `author` (Person: `name`, `jobTitle`, `url`, `image`), `publisher` pointing at `#organization`. | Google, Article structured data |
 | 13 | Listing | Articles menu in `_partials.js`, `sitemap.xml` | Newest first in the menu. Run `node tools/sync_shell.mjs` after editing `_partials.js`. | |
 
+After the sources, every article ends with one line linking to the newsletter sign-up page:
+`<section class="article-newsletter">` (added with the newsletter, D-0060). Copy it from the
+newest article.
+
 Two Trust Indicators are editorial practice rather than parts of a page (Locally Sourced and
 Diverse Voices), and the third (Best Practices: who funds us and how we work) lives on
 `about.html` and `documents.html`.
