@@ -330,6 +330,17 @@ def main() -> int:
         if not doc.has_viewport:
             err(page, "missing <meta name=viewport> — page will not scale on mobile")
 
+        # --- light/dark theme ---
+        # js/theme.js must load in <head>, before the stylesheet. Without it the page ignores the
+        # reader's light setting and the theme switch in the shared header stays hidden; loaded
+        # later, a reader who chose light sees the page flash dark first.
+        css_at = raw.find("css/style.css")
+        if css_at != -1:
+            js_at = raw.find("js/theme.js")
+            if js_at == -1 or js_at > css_at:
+                err(page, "js/theme.js missing or after the stylesheet: copy the <script> line above "
+                          "<link rel=\"stylesheet\"> from any other page")
+
         # --- title / description ---
         t = doc.title.strip()
         if not t:

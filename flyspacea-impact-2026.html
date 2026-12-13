@@ -16,6 +16,7 @@
 <meta property="article:modified_time" content="2026-09-11">
 <meta property="article:author" content="https://vonterraproject.org/team-colton-williams.html">
 <meta property="article:section" content="Report">
+<script src="js/theme.js"></script>
 <link rel="stylesheet" href="css/style.css">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/website_images/favicon-32.png?v=2">
@@ -114,7 +115,7 @@
 .footnote {
   margin-top: 22px;
   font-size: 0.74rem; letter-spacing: 0.09em; line-height: 1.7;
-  text-transform: uppercase; color: var(--ink-3);
+  text-transform: uppercase; color: var(--ink-2);
 }
 
 /* ---- Stat band ---- */
@@ -136,7 +137,7 @@
   font-family: var(--heading-font); font-weight: 800;
   font-size: clamp(1.9rem, 4.4vw, 2.5rem); line-height: 1.1; color: var(--ink);
 }
-.stat-v .sep { color: var(--ink-3); margin: 0 6px; font-weight: 400; }
+.stat-v .sep { color: var(--ink-2); margin: 0 6px; font-weight: 400; }
 .stat-c { font-size: 0.9rem; color: var(--ink-2); margin-top: 8px; line-height: 1.5; }
 
 /* ---- Eligibility gap ---- */
@@ -145,7 +146,7 @@
   position: relative; height: 34px; border-radius: var(--radius-sm);
   background: var(--raised); border: 1px solid var(--line-subtle); overflow: hidden;
 }
-.gap-sliver { position: absolute; inset: 0 auto 0 0; width: 1%; min-width: 4px; background: var(--gold); }
+.gap-sliver { position: absolute; inset: 0 auto 0 0; width: 1%; min-width: 4px; background: var(--chart-gold); }
 .gap-labels {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 12px;
   font-size: 0.86rem; color: var(--ink-2);
@@ -159,14 +160,14 @@
 .bar-label { font-size: 0.92rem; color: var(--ink); min-width: 0; }
 .bar-label .bar-sub { display: block; font-size: 0.78rem; color: var(--ink-2); letter-spacing: 0.04em; }
 .bar-track { position: relative; height: 14px; border-radius: 7px; background: var(--white-wash); min-width: 40px; }
-.bar-fill { position: absolute; inset: 0 auto 0 0; height: 100%; border-radius: 7px; background: var(--sage); }
+.bar-fill { position: absolute; inset: 0 auto 0 0; height: 100%; border-radius: 7px; background: var(--chart-sage); }
 .bar-val {
   font-family: var(--heading-font); font-weight: 700; font-size: 0.95rem;
   color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; min-width: 4.5rem;
 }
 .bar-rank {
   font-family: var(--heading-font); font-weight: 700; font-size: 0.8rem;
-  color: var(--ink-3); font-variant-numeric: tabular-nums;
+  color: var(--ink-2); font-variant-numeric: tabular-nums;
 }
 .lane-row { grid-template-columns: 2rem minmax(0, 16rem) 1fr auto; }
 .lane-code { font-family: var(--heading-font); font-weight: 700; letter-spacing: 0.06em; color: var(--ink); font-size: 0.92rem; }
@@ -196,10 +197,10 @@
 .fsa-land path { fill: var(--raised); stroke: none; }
 .fsa-water path { fill: var(--card); stroke: none; }
 .fsa-isles circle { fill: var(--raised); }
-.fsa-dest circle { fill: var(--sage); opacity: 0.45; }
+.fsa-dest circle { fill: var(--chart-sage); opacity: 0.45; }
 .fsa-lanes path { fill: none; stroke: var(--sage); stroke-opacity: 0.55; stroke-linecap: round; }
 .fsa-apt .apt-ring { fill: none; stroke: var(--gold); stroke-opacity: 0.5; stroke-width: 1.2; }
-.fsa-apt .apt-dot { fill: var(--gold); }
+.fsa-apt .apt-dot { fill: var(--chart-gold); }
 .apt-label {
   font-family: var(--heading-font); font-size: 12px; font-weight: 500;
   fill: var(--ink-2); letter-spacing: 0.06em;
@@ -208,7 +209,7 @@
 .map-corner {
   display: block; margin-top: 10px;
   font-family: var(--heading-font); font-size: 0.68rem; font-weight: 600;
-  letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-3);
+  letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-2);
 }
 .terminal-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
 .terminal-chips li {
@@ -220,7 +221,7 @@
 .map-hint {
   display: none;
   font-family: var(--heading-font); font-size: 0.68rem; font-weight: 600;
-  letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-3);
+  letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-2);
   margin: 10px 0 0;
 }
 /* Below the label breakpoint the map is scrolled rather than shrunk: a 1200-unit
@@ -243,7 +244,7 @@
 .meter-v { font-family: var(--heading-font); font-weight: 800; font-size: clamp(2.6rem, 8vw, 3.4rem); line-height: 1; color: var(--ink); }
 .meter-k { font-family: var(--heading-font); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-top: 10px; }
 .meter-track { height: 12px; border-radius: 6px; background: var(--white-wash); margin-top: 18px; overflow: hidden; }
-.meter-fill { height: 100%; width: 99.96%; background: var(--sage); border-radius: 6px; }
+.meter-fill { height: 100%; width: 99.96%; background: var(--chart-sage); border-radius: 6px; }
 .meter-c { font-size: 0.86rem; color: var(--ink-2); margin: 12px 0 0; }
 .trust-rows { display: grid; gap: 0; margin-bottom: 20px; }
 .trust-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px; padding: 14px 2px; border-bottom: 1px solid var(--line-subtle); }
@@ -271,14 +272,14 @@
 .sm-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-bottom: 4px; }
 .sm-k { font-family: var(--heading-font); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-2); }
 .sm-v { font-family: var(--heading-font); font-weight: 800; font-size: 1.5rem; color: var(--ink); line-height: 1; }
-.sm-asof { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
+.sm-asof { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); }
 .sm-note { font-size: 0.8rem; color: var(--ink-2); margin: 8px 0 0; }
 .spark { display: block; width: 100%; height: auto; overflow: visible; }
 .spark .grid { stroke: var(--line-subtle); stroke-width: 1; }
 .spark .axis { stroke: var(--line); stroke-width: 1; }
 .spark .gridlab, .spark .axlab {
   font-family: var(--heading-font); font-size: 10px; font-weight: 600;
-  letter-spacing: 0.1em; fill: var(--ink-3);
+  letter-spacing: 0.1em; fill: var(--ink-2);
 }
 .spark .line { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .spark .tip { fill: currentColor; stroke: var(--card); stroke-width: 2; }
@@ -306,7 +307,7 @@ table.data-table thead th {
   color: var(--ink-2); font-family: var(--heading-font); font-weight: 700;
   font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
 }
-table.data-table caption { caption-side: top; text-align: left; color: var(--ink-3); font-size: 0.8rem; padding-bottom: 6px; }
+table.data-table caption { caption-side: top; text-align: left; color: var(--ink-2); font-size: 0.8rem; padding-bottom: 6px; }
 
 /* ---- Pipeline ---- */
 .pipeline { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin-bottom: 34px; }
@@ -352,14 +353,14 @@ table.data-table caption { caption-side: top; text-align: left; color: var(--ink
 .badge-play { height: 46px; width: auto; }
 .disclaimer {
   max-width: 760px; margin: 30px auto 0;
-  font-size: 0.82rem; line-height: 1.7; color: var(--ink-3);
+  font-size: 0.82rem; line-height: 1.7; color: var(--ink-2);
 }
 .report-colophon {
   border-top: 1px solid var(--line-subtle);
   padding: 30px 0 40px;
   display: grid; gap: 8px;
   font-size: 0.7rem; letter-spacing: 0.1em; line-height: 1.7;
-  text-transform: uppercase; color: var(--ink-3);
+  text-transform: uppercase; color: var(--ink-2);
 }
 .report-colophon a { color: var(--ink-2); }
 
@@ -442,6 +443,7 @@ table.data-table caption { caption-side: top; text-align: left; color: var(--ink
       </div>
       <a class="btn btn-donate" href="donate.html">Donate</a>
     </nav>
+    <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="true" title="Switch between light and dark mode"><svg class="ico-sun" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="ico-moon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
   </div>
 </header>
 <main id="main" tabindex="-1">
