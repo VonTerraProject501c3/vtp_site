@@ -65,11 +65,27 @@
         if (!dd.contains(document.activeElement)) setOpen(dd, false);
       }, 0);
     });
-    dd.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && dd.classList.contains("open")) {
-        setOpen(dd, false);
-        if (trigger) trigger.focus();
-      }
+    // Leaving the menu (pointer or focus) ends a dismissal, so it opens normally next time.
+    dd.addEventListener("mouseleave", function () { dd.classList.remove("dismissed"); });
+    dd.addEventListener("focusout", function () {
+      window.setTimeout(function () {
+        if (!dd.contains(document.activeElement)) dd.classList.remove("dismissed");
+      }, 0);
+    });
+  });
+
+  // WCAG 1.4.13: a menu shown on hover or focus must close on Escape without the pointer or
+  // focus having to move. CSS shows the menu on :hover and :focus-within, which removing `open`
+  // alone cannot override, so `dismissed` hides it until the pointer or focus leaves.
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    dropdowns.forEach(function (dd) {
+      var shown = dd.classList.contains("open") || dd.matches(":hover") || dd.contains(document.activeElement);
+      if (!shown) return;
+      setOpen(dd, false);
+      if (!isMobile()) dd.classList.add("dismissed");
+      var trigger = dd.querySelector("a.nav-link");
+      if (trigger && dd.contains(document.activeElement)) trigger.focus();
     });
   });
 
