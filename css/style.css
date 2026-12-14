@@ -4,6 +4,8 @@
    Dark-first earth palette · olive #5C754A · sage #A0B98C ·
    gold #D8B45C · Lexend · wide-tracked UPPERCASE headings.
    (Supersedes the earlier navy/teal build-file palette.)
+   Light theme (2026-12-13): js/theme.js sets data-theme on <html> from the
+   reader's device setting or their own choice; see the light block below.
    ============================================================ */
 
 /* ---- Webfont: Lexend (self-hosted, brand alternative to Neue Montreal) ---- */
@@ -15,7 +17,12 @@
 @font-face { font-family: "Lexend"; src: url("../assets/fonts/Lexend-400.woff2") format("woff2");
              font-weight: 400; font-style: normal; font-display: swap; }
 
-:root {
+/* The dark theme is declared on the header and footer as well as :root, so they stay dark
+   on a light page: the brand frames the page, and the white logo keeps working. Every token
+   that refers to another (--muted, --grad-rule, --focus-ring-color) resolves where it is
+   declared, which is why they are re-declared here rather than inherited from :root. */
+:root, .site-header, .site-footer {
+  color-scheme: dark;
   /* ---- Brand palette ----
      PROVENANCE: these hex values are MIRRORED from vtp_voice/tokens/colors.css
      (the canonical design-system source of truth). Do NOT freelance hex here. Edit
@@ -63,6 +70,26 @@
      palette instead of a hole punched in the page. ---- */
   --surface-embed: #F2EFE5;
 
+  /* ---- Fixed pairings: the same in both themes ----
+     Text on an olive or gold FILL, and the fills themselves. --gold and --sage carry text,
+     so the light theme darkens them; a button fill must not follow. */
+  --on-olive:      #FFFFFF;   /* 5.12:1 on --olive, 6.27:1 on --olive-lo */
+  --on-gold:       #232323;   /* 7.94:1 on --gold-fill */
+  --gold-fill:     #D8B45C;
+  --gold-fill-hi:  #E3C87F;
+  --sage-fill:     #A0B98C;   /* --on-gold on it: 8.0:1 */
+
+  /* ---- Chart series (bars, legend swatches, map dots) ----
+     Separate from --sage/--gold so the light theme can keep three distinct hues for data,
+     where the text versions of sage and gold both go dark. */
+  --chart-olive:   var(--olive);
+  --chart-sage:    var(--sage);
+  --chart-gold:    var(--gold);
+
+  /* ---- Hero ---- */
+  --hero-scrim:    linear-gradient(rgba(28, 28, 28, 0.55), rgba(28, 28, 28, 0.80));
+  --ink-hero:      rgba(255, 255, 255, 0.88);
+
   /* ---- Effects ---- */
   --shadow-sm: 0 1px 2px rgba(0,0,0,0.4);
   --shadow-md: 0 4px 14px rgba(0,0,0,0.45);
@@ -99,6 +126,51 @@
   --border: var(--line-subtle);
 }
 
+/* ---- Light theme ----
+   PROVENANCE: mirrored from the [data-theme="light"] aliases and the sand, olive-800,
+   gold-800 and gold-900 steps in vtp_voice/tokens/colors.css; drift-check.mjs compares them.
+   Fills keep the brand olive and gold. Every colour that carries TEXT moves to a darker step
+   of its hue: brand gold is 1.83:1 and sage 2.0:1 on a light page. Ratios are against
+   --field-deep, the darkest light surface, so they hold on every lighter one. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --field:        #F8F6F0;   /* vt-sand-50 */
+  --field-deep:   #E9E5DA;   /* vt-sand-200: bands, table heads */
+  --field-soft:   #F0EDE4;   /* vt-sand-100 */
+  --raised:       #E9E5DA;   /* vt-sand-200 */
+  --card:         #FFFFFF;   /* vt-white */
+  --ink:          #232323;   /* vt-gray-900, 12.49:1 */
+  --ink-2:        #4A4A4A;   /* vt-gray-600, 7.04:1 */
+  --ink-3:        #777777;   /* NON-TEXT ONLY, as in the dark theme */
+  --olive-line:   #4F6741;   /* vt-olive-600, 4.98:1: control edges (WCAG 1.4.11) */
+  --sage:         #44593A;   /* vt-olive-700, 6.10:1: links, icons, ledes */
+  --sage-hi:      #34452B;   /* vt-olive-800 */
+  --gold:         #7D5F1A;   /* vt-gold-800, 4.73:1: accent text */
+  --gold-hi:      #6A5016;   /* vt-gold-900: hover, block quotes */
+  --line-subtle:  #DCD6C8;   /* vt-sand-300 */
+  --line:         #CFC8B8;   /* vt-sand-400 */
+  --line-strong:  #777777;   /* vt-gray-500 */
+
+  --olive-wash:   rgba(92, 117, 74, 0.12);
+  --gold-wash:    rgba(216, 180, 92, 0.18);
+  --white-wash:   rgba(35, 35, 35, 0.04);
+  --sage-wash:    rgba(92, 117, 74, 0.30);
+
+  /* On a white card: olive 5.12:1, sage-600 3.05:1, gold-700 3.48:1 (WCAG 1.4.11). */
+  --chart-olive:  #5C754A;   /* vt-olive-500 */
+  --chart-sage:   #7D986A;   /* vt-sage-600 */
+  --chart-gold:   #A9842F;   /* vt-gold-700 */
+
+  --shadow-sm: 0 1px 2px rgba(60, 50, 30, 0.08);
+  --shadow-md: 0 4px 14px rgba(60, 50, 30, 0.10);
+  --shadow-lg: 0 12px 32px rgba(60, 50, 30, 0.14);
+  --highlight-top: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --focus-ring-sep: 0 0 0 2px #FFFFFF;   /* the gold-800 ring is 5.51:1 on the page */
+  --grad-earth: radial-gradient(120% 120% at 50% 0%, #FFFFFF 0%, #F8F6F0 48%, #E9E5DA 100%);
+  --hero-scrim: linear-gradient(rgba(255, 255, 255, 0), rgba(233, 229, 218, 0.55));
+  --ink-hero:   #3C3C3C;   /* vt-gray-700, 10.0:1 */
+}
+
 * { box-sizing: border-box; }
 
 /* Skip link. Visually hidden until focused, then pinned top-left. WCAG 2.4.1: every page
@@ -106,7 +178,7 @@
    the whole navigation on every page before reaching content. */
 .skip-link {
   position: absolute; left: -9999px; top: 0; z-index: 1000;
-  background: var(--gold); color: #232323;
+  background: var(--gold-fill); color: var(--on-gold);
   padding: 12px 20px; border-radius: 0 0 var(--radius-sm) 0;
   font-weight: 600; text-decoration: none;
 }
@@ -233,12 +305,12 @@ section { padding: 80px 0; }
 .btn:active { transform: translateY(1px); }
 /* --olive fill is 2.65:1 against the page; a --olive-line edge (4.78:1) gives the control a
    discernible boundary (WCAG 1.4.11) without touching the logo olive. */
-.btn-primary { background: var(--olive); color: var(--ink); border-color: var(--olive-line); }
+.btn-primary { background: var(--olive); color: var(--on-olive); border-color: var(--olive-line); }
 /* Hover DARKENS: white on --olive-hi was 3.85:1 (fail); white on --olive-lo is 6.27:1.
    No olive lighter than the base holds white at 4.5:1, so lightening cannot work here. */
-.btn-primary:hover { background: var(--olive-lo); color: var(--ink); border-color: var(--olive-line); }
-.btn-donate { background: var(--gold); color: var(--field-deep); }
-.btn-donate:hover { background: var(--gold-hi); color: var(--field-deep); }
+.btn-primary:hover { background: var(--olive-lo); color: var(--on-olive); border-color: var(--olive-line); }
+.btn-donate { background: var(--gold-fill); color: var(--on-gold); }
+.btn-donate:hover { background: var(--gold-fill-hi); color: var(--on-gold); }
 .btn-outline { background: transparent; border-color: var(--olive-line); color: var(--sage); }
 .btn-outline:hover { background: var(--olive-wash); color: var(--sage-hi); border-color: var(--olive-hi); }
 
@@ -266,14 +338,41 @@ section { padding: 80px 0; }
   min-height: 72px;
   border-bottom: 1px solid var(--line-subtle);
 }
+/* The VTP wordmark is white outlined type, made for the dark brand field; on a light card it
+   all but disappears. Where a page shows it in its content, the light theme gives it a dark
+   backing (vt-gray-800, the brand field) rather than recolouring the logo. */
+:root[data-theme="light"] main img[src$="VTP Logo.png"],
+:root[data-theme="light"] main img[src$="VTP%20Logo.png"] {
+  background: #2E2E2E; padding: 10px 16px; border-radius: var(--radius-sm);
+}
+
+/* Translucent over a dark page; over a light one the same 82% reads mid-gray, not brand dark. */
+:root[data-theme="light"] .site-header { background: rgba(30, 30, 30, 0.96); }
 .site-header .container { display: flex; align-items: center; justify-content: space-between; min-height: 72px; gap: 24px; }
 .brand { display: flex; align-items: center; flex: none; }
 .brand img { height: 40px; width: auto; display: block; }
 
 .nav-toggle { display: none; background: none; border: 0; cursor: pointer; padding: 8px; }
+
+/* Light/dark switch. Hidden until js/theme.js has set data-theme, so a reader without
+   JavaScript never sees a button that does nothing. aria-pressed says whether dark is on;
+   the icon shows the theme a press will switch to. 40px square: WCAG 2.5.8 asks for 24. */
+.theme-toggle {
+  display: none; flex: none; align-items: center; justify-content: center;
+  width: 40px; height: 40px; padding: 0;
+  background: transparent; color: var(--ink);
+  border: 1px solid var(--line-strong); border-radius: var(--radius-sm);
+  cursor: pointer; transition: color 0.15s var(--ease), border-color 0.15s var(--ease);
+}
+:root[data-theme] .theme-toggle { display: inline-flex; }
+.theme-toggle:hover { color: var(--gold-hi); border-color: var(--gold); }
+.theme-toggle svg { width: 20px; height: 20px; }
+.theme-toggle .ico-moon { display: none; }
+:root[data-theme="light"] .theme-toggle .ico-sun { display: none; }
+:root[data-theme="light"] .theme-toggle .ico-moon { display: block; }
 .nav-toggle span { display: block; width: 26px; height: 3px; background: var(--ink); margin: 5px 0; border-radius: 2px; }
 
-.site-nav { display: flex; align-items: center; gap: 8px; }
+.site-nav { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 .site-nav > .nav-item { position: relative; }
 .site-nav a.nav-link {
   display: block;
@@ -423,13 +522,11 @@ section { padding: 80px 0; }
      was removed: the file was never in this repo (a console 404 on every homepage
      load) and the Drive original is a blue/navy field, which the brand no longer
      uses. The scrim stays so headline contrast is unchanged. */
-  background:
-    linear-gradient(rgba(28, 28, 28, 0.55), rgba(28, 28, 28, 0.80)),
-    var(--grad-earth);
+  background: var(--hero-scrim), var(--grad-earth);
   background-color: var(--field);
 }
 .hero h1 { color: var(--ink); margin-bottom: 8px; }
-.hero .sub { font-size: 1.3rem; font-weight: 400; color: rgba(255, 255, 255, 0.88); margin-bottom: 28px; }
+.hero .sub { font-size: 1.3rem; font-weight: 400; color: var(--ink-hero); margin-bottom: 28px; }
 
 /* Home: where to start. Four doors in the visitor's own words, inside the hero so they are
    above the fold. Each tile is one link; the whole card is the target. */
@@ -453,13 +550,11 @@ section { padding: 80px 0; }
 .quick-link .ql-desc { flex: 1; font-size: 0.92rem; line-height: 1.45; color: var(--ink-2); }
 .quick-link .ql-go { font-size: 0.9rem; font-weight: 600; color: var(--gold); }
 .quick-link:hover .ql-go { color: var(--gold-hi); }
-.quick-links .ql-more { margin: 22px 0 0; text-align: center; font-size: 0.95rem; color: rgba(255, 255, 255, 0.88); }
+.quick-links .ql-more { margin: 22px 0 0; text-align: center; font-size: 0.95rem; color: var(--ink-hero); }
 .hero-donate {
   min-height: 60vh;
   /* DonorBoxWallpaper.png removed for the same reason as the homepage hero above. */
-  background:
-    linear-gradient(rgba(28, 28, 28, 0.55), rgba(28, 28, 28, 0.80)),
-    var(--grad-earth);
+  background: var(--hero-scrim), var(--grad-earth);
   background-color: var(--field);
 }
 
@@ -584,13 +679,13 @@ section { padding: 80px 0; }
 }
 .team-card .role { color: var(--gold); font-weight: 600; margin: 2px 0 12px; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.9rem; }
 .team-card .bio { font-size: 0.98rem; color: var(--ink-2); }
-.bio-band-avatar { width: 240px; max-width: 70vw; aspect-ratio: 4 / 5; border-radius: 14px; object-fit: cover; object-position: top center; display: block; margin: 0 auto 22px; border: 1px solid rgba(255,255,255,0.25); box-shadow: var(--shadow-md); }
+.bio-band-avatar { width: 240px; max-width: 70vw; aspect-ratio: 4 / 5; border-radius: 14px; object-fit: cover; object-position: top center; display: block; margin: 0 auto 22px; border: 1px solid var(--line); box-shadow: var(--shadow-md); }
 .bio-band-initials {
   width: 240px; max-width: 70vw; aspect-ratio: 4 / 5; border-radius: 14px;
   display: flex; align-items: center; justify-content: center; margin: 0 auto 22px;
   background: var(--white-wash); color: var(--ink);
   font-family: var(--heading-font); font-weight: 700; font-size: 3.6rem;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  border: 1px solid var(--line);
 }
 .bio-section h3 { color: var(--gold); margin-top: 1.8em; }
 .bio-body { padding: 56px 0; }
@@ -662,7 +757,7 @@ section { padding: 80px 0; }
   width: 48px; height: 48px; border-radius: 50%;
   background: var(--olive); border: 2px solid var(--gold);
   display: flex; align-items: center; justify-content: center;
-  font-family: var(--heading-font); font-weight: 800; font-size: 1.1rem; color: var(--ink);
+  font-family: var(--heading-font); font-weight: 800; font-size: 1.1rem; color: var(--on-olive);
 }
 .cert-step .label { font-family: var(--heading-font); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.92rem; color: var(--ink); }
 .cert-step .desc { font-size: 0.88rem; color: var(--ink-2); max-width: 160px; }
@@ -693,7 +788,8 @@ section { padding: 80px 0; }
   .contact-cols { grid-template-columns: 1fr; }
   .site-footer .footer-cols { grid-template-columns: 1fr; gap: 28px; }
 
-  .nav-toggle { display: block; }
+  .nav-toggle { display: block; margin-left: auto; }
+  .site-header .container { gap: 12px; }
   .site-nav {
     display: none;
     position: absolute; top: 72px; left: 0; right: 0;

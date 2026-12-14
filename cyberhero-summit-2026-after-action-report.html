@@ -19,6 +19,7 @@
 <meta property="article:author" content="https://vonterraproject.org/team-colton-williams.html">
 <meta property="article:section" content="Report">
 <meta name="twitter:card" content="summary">
+<script src="js/theme.js"></script>
 <link rel="stylesheet" href="css/style.css">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/website_images/favicon-32.png?v=2">
@@ -239,9 +240,9 @@ table.agenda td.t { white-space: nowrap; font-variant-numeric: tabular-nums; col
 .bar-row { display: grid; grid-template-columns: minmax(0, 11rem) 1fr auto; align-items: center; gap: 8px 16px; }
 .bar-label { font-size: 0.92rem; color: var(--ink); min-width: 0; }
 .bar-track { position: relative; height: 14px; border-radius: 7px; background: var(--white-wash); min-width: 40px; }
-.bar-fill { position: absolute; inset: 0 auto 0 0; height: 100%; border-radius: 7px; background: var(--olive); }
-.bar-fill.sage { background: var(--sage); }
-.bar-fill.gold { background: var(--gold); }
+.bar-fill { position: absolute; inset: 0 auto 0 0; height: 100%; border-radius: 7px; background: var(--chart-olive); }
+.bar-fill.sage { background: var(--chart-sage); }
+.bar-fill.gold { background: var(--chart-gold); }
 .bar-val {
   font-family: var(--heading-font); font-weight: 700; font-size: 0.95rem;
   color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; min-width: 4.5rem;
@@ -259,12 +260,12 @@ table.agenda td.t { white-space: nowrap; font-variant-numeric: tabular-nums; col
 .chart .axlab { fill: var(--ink-2); font-family: var(--heading-font); font-size: 13px; font-weight: 600; letter-spacing: 0.06em; }
 .chart .vlab { fill: var(--ink); font-family: var(--heading-font); font-size: 14px; font-weight: 700; }
 .chart .vlab.gold, .chart .axlab.gold { fill: var(--gold); }
-.chart .bar { fill: var(--olive); }
-.chart .bar.sage { fill: var(--sage); }
-.chart .bar.gold { fill: var(--gold); }
+.chart .bar { fill: var(--chart-olive); }
+.chart .bar.sage { fill: var(--chart-sage); }
+.chart .bar.gold { fill: var(--chart-gold); }
 .chart .bar.wash { fill: var(--raised); stroke: var(--line-strong); stroke-width: 1; }
 .chart .line { fill: none; stroke: var(--gold); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
-.chart .dot { fill: var(--gold); }
+.chart .dot { fill: var(--chart-gold); }
 .chart .ring { fill: none; stroke: var(--white-wash); stroke-width: 26; }
 .chart .arc { fill: none; stroke-width: 26; }
 .chart .arc.gold { stroke: var(--gold); }
@@ -273,10 +274,10 @@ table.agenda td.t { white-space: nowrap; font-variant-numeric: tabular-nums; col
 .chart .big-lab { fill: var(--gold); font-family: var(--heading-font); font-size: 28px; font-weight: 800; }
 .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; font-size: 0.85rem; color: var(--ink-2); }
 .legend i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; vertical-align: 0; }
-.legend .sw-olive { background: var(--olive); }
+.legend .sw-olive { background: var(--chart-olive); }
 .legend .sw-olive-hi { background: var(--olive-hi); }
-.legend .sw-sage { background: var(--sage); }
-.legend .sw-gold { background: var(--gold); }
+.legend .sw-sage { background: var(--chart-sage); }
+.legend .sw-gold { background: var(--chart-gold); }
 .legend .sw-wash { background: var(--white-wash); border: 1px solid var(--line); }
 .legend .sw-stone { background: var(--line-strong); }
 
@@ -284,9 +285,9 @@ table.agenda td.t { white-space: nowrap; font-variant-numeric: tabular-nums; col
 .stack { display: flex; height: 44px; border-radius: var(--radius-sm); overflow: hidden; margin-top: 6px; }
 .stack span { display: block; height: 100%; }
 .stack .s-approved { background: var(--line-strong); }
-.stack .s-tickets { background: var(--gold); }
-.stack .s-donations { background: var(--olive); }
-.stack .s-benevity { background: var(--sage); }
+.stack .s-tickets { background: var(--chart-gold); }
+.stack .s-donations { background: var(--chart-olive); }
+.stack .s-benevity { background: var(--chart-sage); }
 .stack .s-boost { background: var(--olive-hi); }
 
 /* ---- Big figure ---- */
@@ -303,9 +304,9 @@ table.agenda td.t { white-space: nowrap; font-variant-numeric: tabular-nums; col
   font-family: var(--heading-font); font-size: 0.75rem; font-weight: 700; font-variant-numeric: tabular-nums;
   border-radius: 3px;
 }
-.seg.ex { background: var(--gold); color: var(--field-deep); }
-.seg.vg { background: var(--sage); color: var(--field-deep); }
-.seg.gd { background: var(--olive); color: var(--ink); }
+.seg.ex { background: var(--gold-fill); color: var(--on-gold); }
+.seg.vg { background: var(--sage-fill); color: var(--on-gold); }
+.seg.gd { background: var(--olive); color: var(--on-olive); }
 .seg.dnu { background: var(--white-wash); color: var(--ink-2); border: 1px solid var(--line-subtle); }
 
 /* ---- Quotes ---- */
@@ -387,6 +388,7 @@ table.agenda td.t { white-space: nowrap; font-variant-numeric: tabular-nums; col
       </div>
       <a class="btn btn-donate" href="donate.html">Donate</a>
     </nav>
+    <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="true" title="Switch between light and dark mode"><svg class="ico-sun" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="ico-moon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
   </div>
 </header>
 <main id="main" tabindex="-1">
