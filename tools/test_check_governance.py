@@ -192,6 +192,24 @@ case("an embed whose notice has the WRONG address is caught", cg.check_solicitat
                 "(301) 531-4526. Maryland Secretary of State.</p>")]),
      expect_error=r"does not carry the canonical address")
 
+case("a Stripe donation link with no notice is caught", cg.check_solicitation,
+     dict([page("give.html", '<a href="https://donate.stripe.com/abc">Give once</a>')]),
+     expect_error=r"NO Maryland\s+Solicitations Act notice")
+
+case("a Stripe monthly link with no notice is caught", cg.check_solicitation,
+     dict([page("give.html", '<a href="https://buy.stripe.com/abc">$10 a month</a>')]),
+     expect_error=r"NO Maryland\s+Solicitations Act notice")
+
+case("a Stripe link WITH a complete notice passes", cg.check_solicitation,
+     dict([page("give.html",
+                '<a href="https://donate.stripe.com/abc">Give once</a>'
+                "<p>A copy of the current financial statement is available by writing "
+                "17533 Redland Rd. #5582, Derwood, MD 20855 or by calling (301) 531-4526. "
+                "Documents submitted under the Maryland Solicitations Act are also available "
+                "from the Maryland Secretary of State, State House, Annapolis MD 21401, "
+                "(410) 974-5534.</p>")]),
+     expect_clean=True)
+
 case("the CSP meta tag alone is NOT a solicitation", cg.check_solicitation,
      dict([page("team-someone.html", "<h1>Someone</h1><p>A bio.</p>")]),
      expect_clean=True)

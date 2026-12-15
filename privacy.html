@@ -124,7 +124,7 @@
 <div class="page-band"><div class="container"><h1>Privacy Policy</h1><p class="sub-lede">What we collect, what we don't, and who else is involved</p></div></div><section>
   <div class="container narrower terms-block">
 
-    <p class="fine"><strong>Effective 2026-12-02.</strong> The Von Terra Project, Inc. is a
+    <p class="fine"><strong>Effective 2026-12-15.</strong> The Von Terra Project, Inc. is a
     registered 501(c)(3) nonprofit organization (EIN 33-2041628).</p>
     <p class="fine"><strong>What changed on 2026-12-02.</strong> We started a newsletter, sent by
     Kit, and added what it collects and how to leave it, under
@@ -160,27 +160,19 @@
     tracking.</strong> But that is not the same as saying no cookies happen when you use this
     site, and we would rather tell you exactly where they do.</p>
 
-    <p><strong>On our donation pages</strong> (Donate and CyberHERo), the Donorbox donation form
-    loads Stripe and PayPal so you can actually pay. Doing that places two Stripe cookies
-    (<code>__stripe_mid</code>, <code>__stripe_sid</code>) and PayPal storage entries on
-    vonterraproject.org itself. They are set by those payment companies, for fraud prevention and
-    to make checkout work, not by us and not for our benefit. We do not read them.</p>
+    <p><strong>On our donation pages</strong> (Donate and CyberHERo), nothing is embedded. Each
+    donate button opens Stripe&rsquo;s own payment page, on Stripe&rsquo;s site, in a new tab. Stripe
+    sets its own cookies there, for fraud prevention and to make checkout work. They are set by
+    Stripe, not by us and not for our benefit, and we do not read them.</p>
 
     <p><strong>On our Documents page and our 2025 Report page</strong>, we embed a document
     preview from Google Drive. Loading either page causes Google to set at least one long-lived
     cookie on Google's own domain, before you click anything. If you would rather not, every one
     of those documents can be opened directly in Google Drive from the link on the page.</p>
 
-    <p><strong>The donor wall</strong> on our donation pages is a frame served by Donorbox, and
-    Donorbox runs its own analytics and monitoring inside it for its own purposes. We do not
-    operate it, we receive none of its data, and we cannot see it.</p>
-
-    <p>We do not show a cookie banner. We would rather name the three specific places this
-    happens, in advance, than put a click-through box in front of every page. If you want to
-    avoid it entirely: donate on
-    <a href="https://donorbox.org/donate-to-vtp" target="_blank" rel="noopener">Donorbox's own
-    page</a> instead of ours, and open documents directly in Drive rather than viewing the
-    previews.</p>
+    <p>We do not show a cookie banner. We would rather name the specific places this happens, in
+    advance, than put a click-through box in front of every page. If you want to avoid the Google
+    cookies, open documents directly in Drive rather than viewing the previews.</p>
 
     <h2 class="section-sub">Hosting, and what a web server sees</h2>
     <p>This website is a set of plain static files hosted on <strong>GitHub Pages</strong>. Our
@@ -197,39 +189,38 @@
     <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's Privacy Statement</a>.</p>
 
     <h2 class="section-sub">Donating</h2>
-    <p>Our donation form and donor wall are provided by <strong>Donorbox</strong>. The form
-    appears inside our page, but it is Donorbox's software running on Donorbox's servers, not
-    ours. Donorbox's policy is at
-    <a href="https://donorbox.org/privacy" target="_blank" rel="noopener">donorbox.org/privacy</a>.
-    We link to it rather than summarise it, and we will be straight with you about one limit:
-    that policy describes Donorbox's own website and does not separately describe how its
-    embedded forms behave on other organisations' sites. What we say above about the donation
-    pages is what we observed ourselves.</p>
+    <p>Donations are processed by <strong>Stripe</strong>. When you press a donate button you leave
+    our site for Stripe&rsquo;s payment page, which Stripe runs on its own servers. Stripe&rsquo;s
+    policy is at
+    <a href="https://stripe.com/privacy" target="_blank" rel="noopener">stripe.com/privacy</a>.</p>
+    <p>Gifts made before we moved to Stripe in December 2026 went through <strong>Donorbox</strong>,
+    which also used Stripe for card payments. We keep those records in Donorbox until our 2026
+    acknowledgments are sent, then move them into our own records and close that account.
+    Donorbox&rsquo;s policy is at
+    <a href="https://donorbox.org/privacy" target="_blank" rel="noopener">donorbox.org/privacy</a>.</p>
 
     <h3 class="section-sub">Your card</h3>
-    <p>Card details are typed into fields hosted by <strong>Stripe</strong> and go to Stripe
-    directly. Donorbox states that card numbers are converted into tokens before any charge is
-    made, and that it keeps no record of the card number in its database or logs.
+    <p>Card details are typed into Stripe&rsquo;s payment page and go to Stripe directly.
     <strong>The Von Terra Project never sees, receives, or stores your card number.</strong>
-    Donorbox states that it is PCI-DSS compliant; that is Donorbox's compliance posture, and we
-    link to their description of it rather than vouch for it ourselves.</p>
+    Stripe shows us the card brand and its last four digits, which we use only to answer questions
+    about a gift.</p>
 
     <h3 class="section-sub">What we actually receive when you donate</h3>
     <ul class="owns">
-      <li>Your first and last name</li>
+      <li>Your name</li>
       <li>Your email address</li>
-      <li>The amount, and whether it repeats</li>
-      <li>Any comment you choose to leave</li>
-      <li>The country the donation came from, which Donorbox works out from your IP address and
-      shows us as a fraud check</li>
+      <li>The amount, the program you gave to, and whether the gift repeats</li>
+      <li>Any comment, and your company or employer, if you choose to give them</li>
+      <li>Your billing country and postal code, when Stripe asks for them to check the card</li>
+      <li>The card brand and its last four digits</li>
     </ul>
-    <p>Our form does not ask for your mailing address or your phone number. Donorbox also runs
-    its own anti-fraud checks, which can involve collecting technical information about your
-    browser or device. That is Donorbox's process, not ours; we do not see the results and we do
-    not use them.</p>
-    <p><strong>The donor wall is opt-in.</strong> If you tick the boxes on the form, your first
-    name, your donation, and your comment can be shown publicly. If you leave them unticked, they
-    are not.</p>
+    <p>Our payment page does not ask for your phone number. Stripe also runs its own anti-fraud
+    checks, which can involve technical information about your browser or device. That is
+    Stripe&rsquo;s process, under its own policy; we see only Stripe&rsquo;s risk rating for a
+    payment, not the information behind it. If you choose to save your details with Link,
+    Stripe&rsquo;s checkout service, Stripe keeps them under Link&rsquo;s own terms.</p>
+    <p><strong>We do not publish donors.</strong> There is no donor wall, and we never list a
+    donor&rsquo;s name or gift publicly.</p>
 
     <h2 class="section-sub">Applying to a program</h2>
     <p><strong>Certification Program applications.</strong> Our Certification Program uses a
@@ -354,8 +345,9 @@
     <a href="mailto:contact@vonterraproject.org">contact@vonterraproject.org</a> with "Privacy" in
     the subject line. We will respond within 30 days. We will not charge you, and we will not
     treat you differently for asking.</p>
-    <p>If you are in the EU or UK: for donation information we are the data controller and
-    Donorbox acts as our processor; for the newsletter we are the controller and Kit acts as our
+    <p>If you are in the EU or UK: for donation information we are the data controller;
+    Stripe processes payments for us and, for its own fraud prevention and legal duties, also acts
+    as a controller under its own policy; for the newsletter we are the controller and Kit acts as our
     processor. For information GitHub and Google collect through hosting and
     embedded content, those companies act for their own purposes rather than on our instructions,
     and their own policies govern what they do.</p>

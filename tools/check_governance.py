@@ -311,6 +311,10 @@ def check_retired_phone(docs: dict[Path, str]) -> None:
 # 4. SOLICITATION NOTICE — MD Solicitations Act §6-411.
 # ---------------------------------------------------------------------------
 SOLICIT_EMBED = re.compile(r"<iframe[^>]*donorbox\.org|donorbox\.org/(?:embed|widget)|donorbox\.js", re.I)
+# A Stripe payment link takes the gift on Stripe's page, so the page that sends a donor there is
+# the page that solicits. It is held to the same standard as an embed: no notice, no merge
+# (vtp_command D-0062). Donation links use donate.stripe.com; monthly ones use buy.stripe.com.
+SOLICIT_STRIPE = re.compile(r"<a\b[^>]*href=[\"'][^\"']*(?:buy|donate)\.stripe\.com", re.I)
 # An ANCHOR whose href is Donorbox — not any mention of the string. Every page carries
 # `frame-src https://donorbox.org` in its Content-Security-Policy meta tag, so a bare
 # substring match flagged all 46 pages, including team bios, as soliciting donations. It was
@@ -327,10 +331,10 @@ def check_solicitation(docs: dict[Path, str]) -> None:
     for p, html in docs.items():
         t = text_of(html)
         has_notice = "Solicitations Act" in t
-        if SOLICIT_EMBED.search(html):
+        if SOLICIT_EMBED.search(html) or SOLICIT_STRIPE.search(strip_shell(html)):
             # vtp_site#11 was exactly this: cyberhero.html took donations with no notice block.
             if not has_notice:
-                err(rel(p), "takes donations (Donorbox embed) but carries NO Maryland "
+                err(rel(p), "takes donations (a donation form or Stripe link) but carries NO Maryland "
                             "Solicitations Act notice. This exact defect shipped once already "
                             "(vtp_site#11).")
                 continue
