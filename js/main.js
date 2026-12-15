@@ -95,6 +95,40 @@
     if (!e.target.closest(".dropdown")) closeAll(null);
   });
 
+  // Donate chooser: one Donate button. Without script it gives once; with script the donor picks
+  // where the gift goes, once or monthly, and a monthly amount, and the button follows the choice.
+  document.querySelectorAll(".give-form").forEach(function (form) {
+    var go = form.querySelector(".give-go");
+    if (!go) return;
+    var controls = form.querySelector(".give-controls");
+    var select = form.querySelector(".give-select");
+    var amounts = form.querySelector(".give-amounts");
+    var note = form.querySelector(".give-note");
+    var plain = go.textContent;
+    if (controls) controls.hidden = false;
+    function picked(name) {
+      var el = form.querySelector('input[name="' + name + '"]:checked');
+      return el ? el.value : "";
+    }
+    function update() {
+      var src = select ? select.options[select.selectedIndex] : form;
+      var monthly = picked("give-freq") === "monthly";
+      var amount = picked("give-amount");
+      var href = src.getAttribute(monthly ? "data-" + amount : "data-once");
+      if (amounts) amounts.hidden = !monthly;
+      if (note) note.hidden = monthly;
+      if (!href) return;
+      go.href = href;
+      var text = monthly ? "Donate $" + amount.slice(1) + " a month" : plain;
+      go.textContent = text;
+      go.setAttribute("aria-label", (monthly ? text : "Donate once") + " to " +
+        src.getAttribute("data-name") + ", on Stripe (opens in a new tab)");
+    }
+    form.addEventListener("change", update);
+    form.addEventListener("submit", function (e) { e.preventDefault(); });
+    update();
+  });
+
   // FAQ accordion
   document.querySelectorAll(".accordion-q").forEach(function (btn) {
     btn.addEventListener("click", function () {
