@@ -171,7 +171,7 @@ const FOOTER =
 function page(title, body) {
   return '<!DOCTYPE html>\n<html lang="en">\n<head>\n' +
     '<meta charset="utf-8">\n' +
-'<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\' https://donorbox.org \'unsafe-inline\'; style-src \'self\' \'unsafe-inline\'; img-src \'self\' data: https:; font-src \'self\'; frame-src https://donorbox.org https://drive.google.com https://docs.google.com; connect-src \'self\' https://donorbox.org; form-action \'self\' https://donorbox.org; base-uri \'self\'; object-src \'none\'; frame-ancestors \'self\'">\n' +
+'<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\' \'unsafe-inline\'; style-src \'self\' \'unsafe-inline\'; img-src \'self\' data: https:; font-src \'self\'; frame-src https://drive.google.com https://docs.google.com; connect-src \'self\'; form-action \'self\'; base-uri \'self\'; object-src \'none\'; frame-ancestors \'self\'">\n' +
 '<meta name="referrer" content="strict-origin-when-cross-origin">\n' +
 '<meta property="og:type" content="website">\n' +
 '<meta property="og:site_name" content="The Von Terra Project">\n' +

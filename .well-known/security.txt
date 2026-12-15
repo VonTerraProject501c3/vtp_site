@@ -10,8 +10,8 @@ Canonical: https://vonterraproject.org/.well-known/security.txt
 Policy: https://vonterraproject.org/terms.html
 
 # This site is a static site served by GitHub Pages. It has no backend, no database,
-# and no first-party analytics. Donations are processed by Donorbox, not by this site;
-# vulnerabilities in the Donorbox platform should go to Donorbox directly.
+# and no first-party analytics. Donations are processed by Stripe on its own hosted pages,
+# not by this site; vulnerabilities in Stripe's platform should go to Stripe directly.
 #
 # Please report privately via the GitHub advisory link above rather than opening a
 # public issue. We are a small volunteer organization — expect an acknowledgement

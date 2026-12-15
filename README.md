@@ -36,7 +36,6 @@ activate them — no code changes needed:
 | Missing file | Where it's used | Current fallback |
 |---|---|---|
 | `VTPWallpaper.png` | Home hero background | Navy gradient |
-| `DonorBoxWallpaper.png` | Donate hero background | Navy gradient |
 | `Telephone.png`, `Email.png`, `Linkedin.png` | Contact/footer icons | Inline SVG icons in matching style (to switch to the PNGs, replace the `.ico` spans) |
 | `Docs.png`, `Docs2.png` | Documents decorative graphics | Omitted (HTML comments mark the spots); document cards use an inline SVG icon |
 | Decorative illustrations (`2025-09-27…png`) | Optional feature imagery | Omitted per spec ("do not invent") |
@@ -47,8 +46,9 @@ Other TBDs in content:
   links (governing docs not yet supplied).
 
 ### Live embeds (wired in)
-- **Donate** (`donate.html`) — live Donorbox form (`donate-to-vtp`) + donor wall; "Donate Now" links to the campaign.
-- **CyberHERo** (`cyberhero.html`) — live Donorbox form (`donate-824785`) + donor wall; program donate button links to the campaign.
+- **Donate** (`donate.html`) and **CyberHERo** (`cyberhero.html`) — no embed. One Donate button
+  opens VTP's own Stripe payment page (a link per program, once or monthly); DonorBox was retired
+  on 2026-12-15 and there is no donor wall.
 - **Documents** (`documents.html`) — embedded Google Drive viewer for the 2025 Impact & Insight Report.
 - Each embed has a plain-link fallback in case a browser blocks the third-party frame. The
   Drive report requires its sharing to be **"Anyone with the link"** to display publicly.
