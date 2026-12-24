@@ -31,6 +31,8 @@ const PARENT = {
                     "cyberhero.html", "flyspacea.html", "flyspacea-impact-2026.html"],
   "about.html": ["team.html", "faq.html", "documents.html", "lines-of-effort.html",
                  "terms.html", "contact.html", "VTP-Report-2025.html"],
+  "articles.html": ["maryland-security-clearance-grant-2026.html", "cyberhero-summit-2026-after-action-report.html",
+                    "dod-8140-nonprofit-certifications-2026.html", "google-org-award-2026.html"],
 };
 const childToParent = {};
 for (const [parent, kids] of Object.entries(PARENT)) for (const k of kids) childToParent[k] = parent;
