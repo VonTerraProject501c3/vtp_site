@@ -85,6 +85,77 @@
   "mainEntityOfPage": "https://vonterraproject.org/maryland-security-clearance-grant-2026.html"
 }
 </script>
+<style>
+/* ---- Figures: drawn from the figures cited in the text ---- */
+.fig {
+  margin: 32px 0; padding: 22px 22px 18px;
+  border: 1px solid var(--line-subtle); border-radius: var(--radius-sm); background: var(--card);
+}
+.fig-title {
+  margin: 0 0 18px; font-family: var(--heading-font); font-weight: 700; font-size: 0.8rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold);
+}
+.fig figcaption { margin-top: 16px; font-size: 0.85rem; line-height: 1.5; color: var(--ink-2); }
+
+/* Share bars */
+.bar-rows { display: grid; gap: 18px; }
+.bar-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 8px; }
+.bar-label { font-size: 0.95rem; color: var(--ink); }
+.bar-val {
+  font-family: var(--heading-font); font-weight: 800; font-size: 1.5rem; line-height: 1;
+  color: var(--gold); font-variant-numeric: tabular-nums;
+}
+.bar-track { position: relative; height: 16px; border-radius: 8px; background: var(--white-wash); border: 1px solid var(--line-subtle); }
+.bar-fill { position: absolute; inset: 0 auto 0 0; height: 100%; border-radius: 8px; background: var(--chart-olive); }
+.bar-fill.gold { background: var(--chart-gold); }
+.bar-sub { margin: 6px 0 0; font-size: 0.85rem; color: var(--ink-2); }
+
+/* The wait */
+.wait-ends {
+  display: flex; justify-content: space-between; gap: 16px; margin-bottom: 8px;
+  font-size: 0.85rem; color: var(--ink-2);
+}
+.wait-ends span:last-child { text-align: right; }
+.wait-bar { display: flex; height: 40px; border-radius: var(--radius-sm); overflow: hidden; }
+.wait-bar span { display: block; height: 100%; }
+.w-init { background: var(--chart-gold); }
+.w-inv { background: var(--chart-sage); }
+.w-adj { background: var(--chart-olive); }
+.wait-key { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 12px 0 0; padding: 0; list-style: none; font-size: 0.9rem; color: var(--ink); }
+.wait-key li { margin: 0; }
+.wait-key i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; }
+.wait-key b { font-family: var(--heading-font); font-variant-numeric: tabular-nums; }
+.wait-total { margin: 14px 0 0; font-family: var(--heading-font); font-weight: 800; font-size: 1.5rem; line-height: 1.2; color: var(--gold); }
+.wait-total small { font-family: var(--body-font); font-weight: 400; font-size: 0.9rem; color: var(--ink-2); }
+.lanes { display: grid; gap: 10px; margin-top: 20px; }
+.lane { padding: 14px 16px; border-radius: var(--radius-sm); border: 1px solid var(--line-subtle); }
+.lane p { margin: 0; font-size: 0.95rem; color: var(--ink); }
+.lane .lane-k {
+  margin-bottom: 6px; font-family: var(--heading-font); font-weight: 700; font-size: 0.75rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2);
+}
+.lane-without { background: var(--white-wash); border-style: dashed; border-color: var(--line-strong); }
+.lane-with { border-left: 6px solid var(--chart-olive); }
+.lane-aim { border-left: 6px solid var(--chart-gold); }
+.lane ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 0; padding: 0; list-style: none; }
+.lane ul li {
+  margin: 0; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--olive-line);
+  font-size: 0.88rem; color: var(--ink);
+}
+
+/* Money tiles */
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.tile { padding: 16px; border-radius: var(--radius-sm); border: 1px solid var(--line-subtle); background: var(--white-wash); }
+.tile .tile-v {
+  margin: 0 0 6px; font-family: var(--heading-font); font-weight: 800; font-size: clamp(1.5rem, 4vw, 2rem);
+  line-height: 1; color: var(--gold); font-variant-numeric: tabular-nums;
+}
+.tile .tile-l { margin: 0; font-size: 0.88rem; line-height: 1.45; color: var(--ink); }
+@media (max-width: 640px) {
+  .tiles { grid-template-columns: 1fr; }
+  .fig { padding: 18px 16px 14px; }
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -189,12 +260,71 @@
       job postings in key defense and technology sectors referenced a clearance, which is 31.5%.
       In cybersecurity it was nearly half: 49.6% of 23,992 postings (Maryland Department of Labor,
       2026).</p>
+
+    <figure class="fig">
+      <p class="fig-title">Maryland job postings that ask for a clearance, 2025</p>
+      <div class="bar-rows">
+        <div>
+          <div class="bar-head"><span class="bar-label">Key defense and technology sectors</span><span class="bar-val">31.5%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:31.5%"></div></div>
+          <p class="bar-sub">15,898 of 50,469 postings</p>
+        </div>
+        <div>
+          <div class="bar-head"><span class="bar-label">Cybersecurity</span><span class="bar-val">49.6%</span></div>
+          <div class="bar-track"><div class="bar-fill gold" style="width:49.6%"></div></div>
+          <p class="bar-sub">of 23,992 postings</p>
+        </div>
+      </div>
+      <figcaption>Each bar is the share of postings that referenced a security clearance.
+        Source: Maryland Department of Labor (2026).</figcaption>
+    </figure>
     <p>The wait is long. For defense contractors, a first Top Secret clearance took 243 days on
       average in the three months ending <time datetime="2026-06-30">2026-06-30</time>: 20 days to
       initiate, 97 to investigate and 126 to adjudicate, by the Defense Counterintelligence and
       Security Agency&rsquo;s count (National Industrial Security Program Policy Advisory
       Committee, 2026). That is about eight months. We found no official public figure for the
       time a polygraph adds.</p>
+
+    <figure class="fig">
+      <p class="fig-title">The wait, and what the grant puts in it</p>
+      <div class="wait-ends"><span>Clearance process starts</span><span>Top Secret granted</span></div>
+      <div class="wait-bar" role="img" aria-label="A bar divided into three parts: 20 days to initiate, 97 days to investigate and 126 days to adjudicate, 243 days in all.">
+        <span class="w-init" style="width:8.2%"></span><span class="w-inv" style="width:39.9%"></span><span class="w-adj" style="width:51.9%"></span>
+      </div>
+      <ul class="wait-key">
+        <li><i class="w-init"></i>Initiate <b>20</b> days</li>
+        <li><i class="w-inv"></i>Investigate <b>97</b> days</li>
+        <li><i class="w-adj"></i>Adjudicate <b>126</b> days</li>
+      </ul>
+      <p class="wait-total">243 days <small>on average for a first Top Secret clearance, defense contractors</small></p>
+      <div class="lanes">
+        <div class="lane lane-without">
+          <p class="lane-k">Those 243 days without support</p>
+          <p>The new hire cannot do the work they were hired for. Some take another job before
+            the clearance comes through.</p>
+        </div>
+        <div class="lane lane-with">
+          <p class="lane-k">Those 243 days with the grant, in our proposal</p>
+          <ul>
+            <li>Training</li>
+            <li>Exam vouchers</li>
+            <li>Hands-on exercises</li>
+            <li>One mentor, start to finish</li>
+            <li>Optional wage support, matched by the employer</li>
+          </ul>
+        </div>
+        <div class="lane lane-aim">
+          <p class="lane-k">What Maryland is aiming for</p>
+          <p>The candidate is still in the pipeline when the clearance comes through, and the
+            job is filled with a Maryland employer.</p>
+        </div>
+      </div>
+      <figcaption>Timing is the average for the three months ending
+        <time datetime="2026-06-30">2026-06-30</time> (National Industrial Security Program
+        Policy Advisory Committee, 2026). SCI access and a polygraph can take longer. The aim is
+        the Department&rsquo;s first two objectives (Maryland Department of Labor, 2026).
+        Nothing here speeds up a clearance or promises one.</figcaption>
+    </figure>
     <p>We think small companies feel this most: fewer unclassified projects to put a new hire on,
       and less room to pay someone who cannot yet do the work. The Department appears to agree. It
       names &ldquo;the financial and operational challenges associated with
@@ -205,6 +335,16 @@
     <h2>How the grant works</h2>
     <p>The program is the Security Clearance Talent Pipeline. The Department&rsquo;s Cyber
       Maryland Program administers it (Maryland Department of Labor, 2026). The short version:</p>
+
+    <figure class="fig">
+      <p class="fig-title">The money</p>
+      <div class="tiles">
+        <div class="tile"><p class="tile-v">$500,000</p><p class="tile-l">in the program, statewide</p></div>
+        <div class="tile"><p class="tile-v">$250,000</p><p class="tile-l">the most one award can be</p></div>
+        <div class="tile"><p class="tile-v">$10,000</p><p class="tile-l">the most wage or stipend support for one candidate, matched by the employer</p></div>
+      </div>
+      <figcaption>Source: Maryland Department of Labor (2026; n.d.-b).</figcaption>
+    </figure>
     <ul>
       <li><strong>Money.</strong> $500,000 in total. One award can be up to $250,000 (Maryland
         Department of Labor, 2026).</li>
