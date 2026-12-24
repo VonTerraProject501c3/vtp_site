@@ -203,6 +203,50 @@ def ld_nodes(raw: str):
                 stack.extend(node)
 
 
+# In-text citations link to their source (ARTICLES.md, Citations). A citation is matched to its
+# entry in the Sources list by author and year; when that entry gives a web address, the citation
+# must be a link, so a reader goes from the sentence to the source in one step. A source with no
+# public address (a VTP record, an interview) stays plain text.
+CITE_YEAR = r"(?:\b(?:19|20)\d{2}[a-z]?(?![-\d])|\bn\.d\.(?:-[a-z])?)"
+
+
+def cite_author(s: str) -> str:
+    """An author as written in a citation or a reference, reduced for comparison."""
+    s = re.sub(r"\[[^\]]*\]", "", html.unescape(s))
+    return re.sub(r"\s+", " ", s).strip(" .,;").casefold()
+
+
+def source_index(sources: str) -> list[tuple[str, str, str | None]]:
+    """(author, year, url or None) for each entry in the Sources list."""
+    out = []
+    for li in re.findall(r"<li\b[^>]*>(.*?)</li>", sources, re.S):
+        m = re.match(r"(.*?)\.?\s*\((" + CITE_YEAR + r")[^)]*\)", text(li))
+        if m:
+            href = re.search(r'href="(https?://[^"]+)"', li)
+            out.append((cite_author(m.group(1)), m.group(2), href.group(1) if href else None))
+    return out
+
+
+def unlinked_citations(body: str, index: list[tuple[str, str, str | None]]) -> list[str]:
+    """Plain-text citations in `body` whose source has a web address."""
+    plain = text(re.sub(r"<a\b[^>]*>.*?</a>", " ", body, flags=re.S))
+    found = []
+    for m in re.finditer(r"\(([^()]*)\)", plain):
+        author = ""
+        for seg in m.group(1).split(";"):
+            years = list(re.finditer(CITE_YEAR, seg))
+            if not years:
+                continue
+            author = cite_author(seg[:years[0].start()]) or author
+            for y in years:
+                before = plain[:m.start()].rstrip().casefold()
+                for src_author, src_year, url in index:
+                    named = author == src_author or (not author and before.endswith(src_author))
+                    if named and y.group(0) == src_year and url:
+                        found.append(f"{src_author}, {src_year}")
+    return found
+
+
 def menu_articles() -> list[str]:
     """Pages linked from the Articles menu in _partials.js, the generator for every page's nav."""
     src = (ROOT / "_partials.js").read_text(encoding="utf-8")
@@ -250,6 +294,10 @@ def check_articles(all_pages: list[Path]) -> None:
             need(block(raw, part) is not None, f'no element with class "{part}"')
         sources = block(raw, "sources") or ""
         need("<li" in sources, "the sources section has no entries")
+        main = raw[raw.find("<main"):]
+        cut = re.search(r'<section\b[^>]*\bclass="(?:[^"]*\s)?sources(?:\s[^"]*)?"', main)
+        for cite in sorted(set(unlinked_citations(main[:cut.start()] if cut else main, source_index(sources)))):
+            need(False, f"citation ({cite}) is plain text; link it to the source's address from the Sources list")
         need("contact@vonterraproject.org" in (block(raw, "article-feedback") or ""),
              "the corrections section does not give contact@vonterraproject.org")
 

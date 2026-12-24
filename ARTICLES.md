@@ -31,11 +31,11 @@ The standard is not invented here. It takes its parts from two public standards 
 | 4 | Byline | `<div class="byline">` | Headshot, name linked to the author's `team-<slug>.html`, role, published date. Name, role and headshot must match the author's team page exactly. | Trust Project, Journalist Expertise; Google, `author` |
 | 5 | Dates | `<time datetime="YYYY-MM-DD">` in the byline | Published date. Add `Updated YYYY-MM-DD` when the text changes after publishing. | Google, `datePublished` / `dateModified`; voice, ISO dates |
 | 6 | Lead | `<p class="lead">` | Point first. A reader who stops here has the takeaway. | voice, Lead |
-| 7 | Body | `<h2>` sections | APA 7 in-text citations for every claim from a source. | voice, Sourcing |
+| 7 | Body | `<h2>` sections | APA 7 in-text citations for every claim from a source. Each citation is a link to the source itself (see Citations). | voice, Sourcing |
 | 8 | How we checked this | `<section class="article-methods">` | What was checked, against what, and on what date. | Trust Project, Methods |
 | 9 | About the author | `<section class="article-author">` | Headshot, name, role and the one-line bio from the author's `team.html` card, linked to the full bio. | Trust Project, Journalist Expertise |
 | 10 | Corrections | `<section class="article-feedback">` | How to report an error (contact@vonterraproject.org). | Trust Project, Actionable Feedback |
-| 11 | Sources | `<section class="sources">` with an `<ol>` | APA 7 reference list. | Trust Project, References; voice, References |
+| 11 | Sources | `<section class="sources">` with an `<ol>` | APA 7 reference list, each entry with its web address as a link. | Trust Project, References; voice, References |
 | 12 | Structured data | JSON-LD `Article`, `NewsArticle` or `Report` | `headline`, `description`, `datePublished`, `dateModified`, `author` (Person: `name`, `jobTitle`, `url`, `image`), `publisher` pointing at `#organization`. | Google, Article structured data |
 | 13 | Listing | Articles menu in `_partials.js`, `sitemap.xml` | Newest first in the menu. Run `node tools/sync_shell.mjs` after editing `_partials.js`. | |
 
@@ -47,11 +47,35 @@ Two Trust Indicators are editorial practice rather than parts of a page (Locally
 Diverse Voices), and the third (Best Practices: who funds us and how we work) lives on
 `about.html` and `documents.html`.
 
+## Citations
+
+**Every in-text citation is a link to the source it cites** (Colton Williams, 2026-12-24). A
+reader goes from the sentence to the document in one step, without scrolling to the Sources list.
+
+- The citation stays in APA 7 form, and the citation text is the link:
+  `(<a href="https://example.gov/report.pdf" target="_blank" rel="noopener">Maryland Department of Labor, 2026</a>)`.
+- Link to the exact document cited, the page or the PDF, at the same address the Sources list
+  gives. Never a home page or a search page.
+- The link opens in a new tab (`target="_blank" rel="noopener"`), so the reader keeps their place.
+- Several sources in one set of parentheses get one link each:
+  `(<a href="…">Maryland Department of Labor, 2026</a>; <a href="…" aria-label="Maryland Department of Labor, n.d.-b">n.d.-b</a>)`.
+  A link whose text is only a year carries an `aria-label` with the author and year.
+- Figure captions, tables and "How we checked this" follow the same rule.
+- A source with no public address (a VTP record, an interview, a private document) stays plain
+  text. It is still listed under Sources.
+- The Sources list stays, in full APA 7, with each address as a link. The in-text links add to
+  it; they do not replace it.
+- Open every link before publishing and confirm it lands on the document cited.
+
+`tools/check_site.py` matches each in-text citation to its Sources entry by author and year and
+fails the build when the entry has a web address and the citation is plain text.
+
 ## Outside the website
 
 A Google Doc, a PDF, a Claude Doc or a post on another site carries parts 1 to 11 in the same
 order: label, headline, standfirst, byline with the headshot, name, role and date, lead, body with
-APA citations, how we checked this, about the author, corrections, sources. Parts 12 and 13
+APA citations each linked to its source, how we checked this, about the author, corrections,
+sources. Parts 12 and 13
 (structured data and the menu listing) apply only on the website. Nothing checks these copies
 automatically, so check them against the table by hand before they go out. When the piece is also
 on the website, link to the website version so corrections reach every reader.
@@ -75,6 +99,7 @@ this" that says what changed. Do not quietly rewrite.
 1. Copy the newest article page (`dod-8140-nonprofit-certifications-2026.html`). Its styles live
    in `css/style.css` under **Articles**, so the copy looks the same without page-scoped CSS.
 2. Replace the label, headline, standfirst, author, dates, body, methods, sources and the JSON-LD.
+   Link each in-text citation to its source as you write it (see Citations).
 3. Add the page to the top of the Articles menu in `_partials.js`, then `node tools/sync_shell.mjs`.
 4. Add it to `sitemap.xml`.
 5. `python3 tools/check_site.py` and `python3 tools/check_governance.py`. A new page always
