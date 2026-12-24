@@ -28,11 +28,9 @@ const { HEADER, FOOTER } = new Function(`${src}; return { HEADER, FOOTER };`)();
 // Which nav item should be lit for a page that is not itself a nav entry.
 const PARENT = {
   "programs.html": ["mentorship.html", "professional-development.html", "grant-initiative.html", "digital-footprint.html",
-                    "cyberhero.html", "flyspacea.html", "flyspacea-impact-2026.html"],
+                    "cyberhero.html", "flyspacea.html"],
   "about.html": ["team.html", "faq.html", "documents.html", "lines-of-effort.html",
                  "terms.html", "contact.html", "VTP-Report-2025.html"],
-  "articles.html": ["maryland-security-clearance-grant-2026.html", "cyberhero-summit-2026-after-action-report.html",
-                    "dod-8140-nonprofit-certifications-2026.html", "google-org-award-2026.html"],
 };
 const childToParent = {};
 for (const [parent, kids] of Object.entries(PARENT)) for (const k of kids) childToParent[k] = parent;
@@ -70,6 +68,12 @@ for (const f of pages) {
 
 function applyCurrent(html, file) {
   if (file === "404.html") return html;                    // 404 is not "a page you are on"
+  // Articles live at articles/<slug>/index.html and the listing at articles/index.html. The menu
+  // links to them by directory, so the file name never appears in an href.
+  if (file.startsWith("articles/")) {
+    const link = '<a class="nav-link" href="/articles/"';
+    return html.replace(link, `${link} aria-current="${file === "articles/index.html" ? "page" : "true"}"`);
+  }
   const self = pages.includes(file) && html.includes(`href="${file}"`);
   if (self && html.includes(`<a class="nav-link" href="${file}"`)) {
     return html.replace(`<a class="nav-link" href="${file}"`,

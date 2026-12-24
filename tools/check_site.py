@@ -159,7 +159,9 @@ ARTICLE_LD_TYPES = {"Article", "NewsArticle", "Report", "AnalysisNewsArticle", "
 ARTICLE_LABELS = {"News", "Guide", "Report", "Analysis", "Opinion"}
 ARTICLE_LD_KEYS = ("headline", "description", "datePublished", "dateModified", "author", "publisher")
 ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}$")
-ARTICLE_INDEX = "articles.html"       # the listing every article appears on, newest first
+ARTICLE_INDEX = "articles/index.html" # the listing every article appears on, newest first
+# An article lives at articles/<slug>/index.html, so its address is /articles/<slug>/.
+ARTICLE_PATH = re.compile(r"articles/[a-z0-9-]+/index\.html$")
 
 
 def text(fragment: str) -> str:
@@ -248,21 +250,27 @@ def unlinked_citations(body: str, index: list[tuple[str, str, str | None]]) -> l
     return found
 
 
+def page_of(href: str) -> str:
+    """The page file an on-site href points at: 'articles/x/' and '/articles/x/' are articles/x/index.html."""
+    path = href.split("#")[0].lstrip("/")
+    return path + "index.html" if path.endswith("/") or not path else path
+
+
 def menu_articles() -> list[str]:
     """Pages linked from the Articles menu in _partials.js, the generator for every page's nav."""
     src = (ROOT / "_partials.js").read_text(encoding="utf-8")
     m = re.search(r">Articles</a>.*?</div>", src, re.S)
     found = re.findall(r'href=\\?"([^"\\]+)\\?"', m.group(0)) if m else []
-    return [h for h in found if h != ARTICLE_INDEX]      # the listing page is not an article
+    return [p for p in map(page_of, found) if p != ARTICLE_INDEX]   # the listing page is not an article
 
 
 def listed_articles() -> dict[str, str]:
-    """Headline by page, as written on the listing page (articles.html)."""
+    """Headline by page, as written on the listing page (articles/index.html)."""
     idx = ROOT / ARTICLE_INDEX
     if not idx.exists():
         return {}
     raw = idx.read_text(encoding="utf-8")
-    return {href: text(title) for href, title in
+    return {page_of(href): text(title) for href, title in
             re.findall(r'<li class="article-item">.*?<h2><a href="([^"]+)">(.*?)</a></h2>', raw, re.S)}
 
 
@@ -284,6 +292,10 @@ def check_articles(all_pages: list[Path]) -> None:
             if not ok:
                 err(page, f"article standard (ARTICLES.md): {msg}")
 
+        need(ARTICLE_PATH.match(name),
+             "an article lives at articles/<slug>/index.html, so its address is /articles/<slug>/")
+        address = SITE + name[:-len("index.html")]
+        need(f'<link rel="canonical" href="{address}">' in raw, f"the canonical link must be {address}")
         need(name in menu, "not listed in the Articles menu in _partials.js")
         arts = [n for n in ld_nodes(raw) if n.get("@type") in ARTICLE_LD_TYPES]
         need(len(arts) == 1, f"needs exactly one JSON-LD Article node, found {len(arts)}")
@@ -299,9 +311,9 @@ def check_articles(all_pages: list[Path]) -> None:
         need((art.get("publisher") or {}).get("@id") == SITE + "#organization",
              f'publisher must be {{"@id": "{SITE}#organization"}}')
         need(h1_text(raw) == art.get("headline"), "the <h1> and the JSON-LD headline differ")
-        need(name in listed, f"not listed on {ARTICLE_INDEX}")
+        need(name in listed, "not listed on the Articles page (articles/index.html)")
         need(name not in listed or listed[name] == h1_text(raw),
-             f"the headline on {ARTICLE_INDEX} differs from the <h1>")
+             "the headline on the Articles page (articles/index.html) differs from the <h1>")
 
         label = block(raw, "article-label")
         need(label is not None and text(label) in ARTICLE_LABELS,
@@ -319,14 +331,14 @@ def check_articles(all_pages: list[Path]) -> None:
 
         byline = block(raw, "byline")
         need(byline is not None, 'no <div class="byline">')
-        byline = byline or ""
+        byline = (byline or "").replace('href="/', 'href="').replace('src="/', 'src="')
         need(f'datetime="{published}"' in byline, f"the byline does not show the published date {published}")
         if modified != published:
             need(f'datetime="{modified}"' in byline, f"the byline does not show the updated date {modified}")
 
         authors = art.get("author")
         authors = authors if isinstance(authors, list) else [authors] if authors else []
-        about = block(raw, "article-author") or ""
+        about = (block(raw, "article-author") or "").replace('href="/', 'href="').replace('src="/', 'src="')
         for a in authors:
             if not isinstance(a, dict) or a.get("@type") != "Person":
                 need(False, "every JSON-LD author must be a Person with a team page")

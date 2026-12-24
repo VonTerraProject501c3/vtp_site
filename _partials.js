@@ -94,14 +94,14 @@ const HEADER =
 '        </div>\n' +
 '      </div>\n' +
 '      <div class="nav-item dropdown">\n' +
-'        <a class="nav-link" href="articles.html" aria-expanded="false" aria-haspopup="true">Articles</a>\n' +
+'        <a class="nav-link" href="articles/" aria-expanded="false" aria-haspopup="true">Articles</a>\n' +
 '        <div class="dropdown-menu">\n' +
-'          <a href="articles.html">All Articles</a>\n' +
-'          <a href="maryland-security-clearance-grant-2026.html">Maryland&rsquo;s Security Clearance Grant</a>\n' +
-'          <a href="cyberhero-summit-2026-after-action-report.html">CyberHERo Summit 2026 After Action Report</a>\n' +
-'          <a href="dod-8140-nonprofit-certifications-2026.html">DoD 8140: Who Helps Nonprofits Pay</a>\n' +
-'          <a href="google-org-award-2026.html">2026 Google Veteran Impact Award</a>\n' +
-'          <a href="flyspacea-impact-2026.html">FlySpaceA Community Impact Report</a>\n' +
+'          <a href="articles/">All Articles</a>\n' +
+'          <a href="articles/maryland-security-clearance-grant-2026/">Maryland&rsquo;s Security Clearance Grant</a>\n' +
+'          <a href="articles/cyberhero-summit-2026-after-action-report/">CyberHERo Summit 2026 After Action Report</a>\n' +
+'          <a href="articles/dod-8140-nonprofit-certifications-2026/">DoD 8140: Who Helps Nonprofits Pay</a>\n' +
+'          <a href="articles/google-org-award-2026/">2026 Google Veteran Impact Award</a>\n' +
+'          <a href="articles/flyspacea-impact-2026/">FlySpaceA Community Impact Report</a>\n' +
 '        </div>\n' +
 '      </div>\n' +
 '      <div class="nav-item dropdown">\n' +
