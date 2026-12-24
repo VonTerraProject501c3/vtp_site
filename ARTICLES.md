@@ -37,7 +37,8 @@ The standard is not invented here. It takes its parts from two public standards 
 | 10 | Corrections | `<section class="article-feedback">` | How to report an error (contact@vonterraproject.org). | Trust Project, Actionable Feedback |
 | 11 | Sources | `<section class="sources">` with an `<ol>` | APA 7 reference list, each entry with its web address as a link. | Trust Project, References; voice, References |
 | 12 | Structured data | JSON-LD `Article`, `NewsArticle` or `Report` | `headline`, `description`, `datePublished`, `dateModified`, `author` (Person: `name`, `jobTitle`, `url`, `image`), `publisher` pointing at `#organization`. | Google, Article structured data |
-| 13 | Listing | `articles.html`, Articles menu in `_partials.js`, `sitemap.xml` | Newest first on the Articles page and in the menu. The entry on the Articles page copies the label, headline, standfirst and published date. Run `node tools/sync_shell.mjs` after editing `_partials.js`. | Missing from `articles.html`, or the headline there differs |
+| 13 | Listing | `articles/index.html`, Articles menu in `_partials.js`, `sitemap.xml` | Newest first on the Articles page and in the menu. The entry on the Articles page copies the label, headline, standfirst and published date. Run `node tools/sync_shell.mjs` after editing `_partials.js`. | Missing from the Articles page, or the headline there differs |
+| 14 | Address | `articles/<slug>/index.html`, `<link rel="canonical">` | Every article's address is `vonterraproject.org/articles/<slug>/` (Colton, 2026-12-24). The canonical link gives that address. | A different location, or a canonical link that differs |
 
 After the sources, every article ends with one line linking to the newsletter sign-up page:
 `<section class="article-newsletter">` (added with the newsletter, D-0060). Copy it from the
@@ -94,14 +95,29 @@ When a published article is wrong, fix the text, set **Updated** in the byline a
 `dateModified` in the JSON-LD to the date of the fix, and add one line under "How we checked
 this" that says what changed. Do not quietly rewrite.
 
+## Where articles live
+
+Every article is a folder under `articles/`, holding one `index.html`, so its address is
+`vonterraproject.org/articles/<slug>/`. The Articles page is `articles/index.html`, at
+`vonterraproject.org/articles/`. The slug is lower-case words joined by hyphens.
+
+Because the page sits two folders down, every path in it starts from the site root:
+`/css/style.css`, `/website_images/...`, `/team-colton-williams.html`, `/articles/<slug>/`.
+
+The five articles published before 2026-12-24 were at the top level (`<slug>.html`), and the
+Articles page was `articles.html`. A redirect page stays at each of those six addresses so links
+already sent, posted and indexed keep working. Do not delete them.
+
 ## Making a new article
 
-1. Copy the newest article page (`dod-8140-nonprofit-certifications-2026.html`). Its styles live
-   in `css/style.css` under **Articles**, so the copy looks the same without page-scoped CSS.
+1. Copy the newest article folder (`articles/maryland-security-clearance-grant-2026/`) to
+   `articles/<new-slug>/`. Its styles live in `css/style.css` under **Articles**, so the copy
+   looks the same without page-scoped CSS. Change the canonical link, `og:url` and
+   `mainEntityOfPage` to the new address.
 2. Replace the label, headline, standfirst, author, dates, body, methods, sources and the JSON-LD.
    Link each in-text citation to its source as you write it (see Citations).
-3. Add the page to the top of the list on `articles.html` and, under All Articles, to the top of
-   the Articles menu in `_partials.js`, then `node tools/sync_shell.mjs`.
+3. Add the page to the top of the list on `articles/index.html` and, under All Articles, to the
+   top of the Articles menu in `_partials.js`, then `node tools/sync_shell.mjs`.
 4. Add it to `sitemap.xml`.
 5. `python3 tools/check_site.py` and `python3 tools/check_governance.py`. A new page always
    carries the shared footer sentence, so the status-language baseline needs re-recording
@@ -109,7 +125,7 @@ this" that says what changed. Do not quietly rewrite.
 
 ## Pages published before this standard
 
-`google-org-award-2026.html` (News) and `flyspacea-impact-2026.html` (Report) were published
+`articles/google-org-award-2026/` (News) and `articles/flyspacea-impact-2026/` (Report) were published
 before the standard, and both were written by Colton Williams. They were brought up to it on
 2026-10-20. Published dates come from the deployment history: the Google.org page went live on
 2026-10-20, and the FlySpaceA report on 2026-06-14, updated on 2026-09-11. The report keeps its own

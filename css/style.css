@@ -850,7 +850,7 @@ section { padding: 80px 0; }
 .byline-name a:hover { color: var(--gold-hi); text-decoration: underline; }
 .byline-role, .byline-date { color: var(--ink-2); font-size: 0.9rem; }
 .byline-date time { font-variant-numeric: tabular-nums; }
-/* The listing at articles.html: one entry per article, newest first. */
+/* The listing at articles/index.html: one entry per article, newest first. */
 .article-list { list-style: none; margin: 0; padding: 0; }
 .article-item { padding: 32px 0; border-bottom: 1px solid var(--line-subtle); }
 .article-item:first-child { padding-top: 0; }
