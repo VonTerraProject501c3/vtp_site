@@ -96,6 +96,7 @@ const HEADER =
 '      <div class="nav-item dropdown">\n' +
 '        <a class="nav-link" href="index.html" aria-expanded="false" aria-haspopup="true">Articles</a>\n' +
 '        <div class="dropdown-menu">\n' +
+'          <a href="maryland-security-clearance-grant-2026.html">Maryland&rsquo;s Security Clearance Grant</a>\n' +
 '          <a href="cyberhero-summit-2026-after-action-report.html">CyberHERo Summit 2026 After Action Report</a>\n' +
 '          <a href="dod-8140-nonprofit-certifications-2026.html">DoD 8140: Who Helps Nonprofits Pay</a>\n' +
 '          <a href="google-org-award-2026.html">2026 Google Veteran Impact Award</a>\n' +
