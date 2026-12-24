@@ -159,6 +159,7 @@ ARTICLE_LD_TYPES = {"Article", "NewsArticle", "Report", "AnalysisNewsArticle", "
 ARTICLE_LABELS = {"News", "Guide", "Report", "Analysis", "Opinion"}
 ARTICLE_LD_KEYS = ("headline", "description", "datePublished", "dateModified", "author", "publisher")
 ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}$")
+ARTICLE_INDEX = "articles.html"       # the listing every article appears on, newest first
 
 
 def text(fragment: str) -> str:
@@ -251,11 +252,23 @@ def menu_articles() -> list[str]:
     """Pages linked from the Articles menu in _partials.js, the generator for every page's nav."""
     src = (ROOT / "_partials.js").read_text(encoding="utf-8")
     m = re.search(r">Articles</a>.*?</div>", src, re.S)
-    return re.findall(r'href=\\?"([^"\\]+)\\?"', m.group(0)) if m else []
+    found = re.findall(r'href=\\?"([^"\\]+)\\?"', m.group(0)) if m else []
+    return [h for h in found if h != ARTICLE_INDEX]      # the listing page is not an article
+
+
+def listed_articles() -> dict[str, str]:
+    """Headline by page, as written on the listing page (articles.html)."""
+    idx = ROOT / ARTICLE_INDEX
+    if not idx.exists():
+        return {}
+    raw = idx.read_text(encoding="utf-8")
+    return {href: text(title) for href, title in
+            re.findall(r'<li class="article-item">.*?<h2><a href="([^"]+)">(.*?)</a></h2>', raw, re.S)}
 
 
 def check_articles(all_pages: list[Path]) -> None:
     menu = menu_articles()
+    listed = listed_articles()
     team_cards = (ROOT / "team.html").read_text(encoding="utf-8")
     for page in all_pages:
         raw = page.read_text(encoding="utf-8", errors="replace")
@@ -286,6 +299,9 @@ def check_articles(all_pages: list[Path]) -> None:
         need((art.get("publisher") or {}).get("@id") == SITE + "#organization",
              f'publisher must be {{"@id": "{SITE}#organization"}}')
         need(h1_text(raw) == art.get("headline"), "the <h1> and the JSON-LD headline differ")
+        need(name in listed, f"not listed on {ARTICLE_INDEX}")
+        need(name not in listed or listed[name] == h1_text(raw),
+             f"the headline on {ARTICLE_INDEX} differs from the <h1>")
 
         label = block(raw, "article-label")
         need(label is not None and text(label) in ARTICLE_LABELS,

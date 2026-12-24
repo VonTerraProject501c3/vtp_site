@@ -37,7 +37,7 @@ The standard is not invented here. It takes its parts from two public standards 
 | 10 | Corrections | `<section class="article-feedback">` | How to report an error (contact@vonterraproject.org). | Trust Project, Actionable Feedback |
 | 11 | Sources | `<section class="sources">` with an `<ol>` | APA 7 reference list, each entry with its web address as a link. | Trust Project, References; voice, References |
 | 12 | Structured data | JSON-LD `Article`, `NewsArticle` or `Report` | `headline`, `description`, `datePublished`, `dateModified`, `author` (Person: `name`, `jobTitle`, `url`, `image`), `publisher` pointing at `#organization`. | Google, Article structured data |
-| 13 | Listing | Articles menu in `_partials.js`, `sitemap.xml` | Newest first in the menu. Run `node tools/sync_shell.mjs` after editing `_partials.js`. | |
+| 13 | Listing | `articles.html`, Articles menu in `_partials.js`, `sitemap.xml` | Newest first on the Articles page and in the menu. The entry on the Articles page copies the label, headline, standfirst and published date. Run `node tools/sync_shell.mjs` after editing `_partials.js`. | Missing from `articles.html`, or the headline there differs |
 
 After the sources, every article ends with one line linking to the newsletter sign-up page:
 `<section class="article-newsletter">` (added with the newsletter, D-0060). Copy it from the
@@ -100,7 +100,8 @@ this" that says what changed. Do not quietly rewrite.
    in `css/style.css` under **Articles**, so the copy looks the same without page-scoped CSS.
 2. Replace the label, headline, standfirst, author, dates, body, methods, sources and the JSON-LD.
    Link each in-text citation to its source as you write it (see Citations).
-3. Add the page to the top of the Articles menu in `_partials.js`, then `node tools/sync_shell.mjs`.
+3. Add the page to the top of the list on `articles.html` and, under All Articles, to the top of
+   the Articles menu in `_partials.js`, then `node tools/sync_shell.mjs`.
 4. Add it to `sitemap.xml`.
 5. `python3 tools/check_site.py` and `python3 tools/check_governance.py`. A new page always
    carries the shared footer sentence, so the status-language baseline needs re-recording

@@ -850,6 +850,19 @@ section { padding: 80px 0; }
 .byline-name a:hover { color: var(--gold-hi); text-decoration: underline; }
 .byline-role, .byline-date { color: var(--ink-2); font-size: 0.9rem; }
 .byline-date time { font-variant-numeric: tabular-nums; }
+/* The listing at articles.html: one entry per article, newest first. */
+.article-list { list-style: none; margin: 0; padding: 0; }
+.article-item { padding: 32px 0; border-bottom: 1px solid var(--line-subtle); }
+.article-item:first-child { padding-top: 0; }
+.article-item:last-child { border-bottom: 0; padding-bottom: 0; }
+.article-item .article-label { margin-bottom: 8px; }
+.article-item h2 { margin: 0 0 10px; font-size: 1.45rem; text-wrap: balance; }
+.article-item h2 a { color: var(--ink); text-decoration: none; }
+.article-item h2 a:hover { color: var(--gold-hi); text-decoration: underline; }
+.article-item p { margin: 0; }
+.article-item p.article-item-meta { margin-top: 10px; }
+.article-item-meta { color: var(--ink-2); font-size: 0.9rem; }
+.article-item-meta time { font-variant-numeric: tabular-nums; }
 .article-body { padding-top: 56px; padding-bottom: 56px; }
 .article-body .lead { font-size: 1.2rem; line-height: 1.6; color: var(--ink); }
 .article-body h2 { margin-top: 48px; }
